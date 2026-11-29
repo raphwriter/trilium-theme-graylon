@@ -42,21 +42,12 @@
   --color-blue: #436173;
   --color-blue-alpha: #1f3a5fd9;
   --color-blue-ice: #eaf0f7;
-  /* --color-teal: #2a9d8f; */
   --color-teal-alpha: #2a9d8f66;
-  /* --color-teal-alpha-dark: #2a9d8fd9; */
-  /* --color-teal-alpha-light: #2a9d8f24; */
   --color-teal-ice: #f2f7f6;
   --color-slate: #667780;
   --color-charcoal: #3c4649;
-  /* --color-brown: #b18238; */
-  /* --color-amber: #e4b95b; */
-  /* --color-amber-dark: #d9a53a; */
-  /* --color-amber-ink: #5a4a26; */
-  /* --color-amber-wash: #e4b95b1f; */
   --color-cream: #e7e1d6;
   --color-orange: #ef8f5a;
-  /* --color-orange-ink: #a84e20; */
   --color-red: #d45d3f;
   --color-red-ice: #f6e3dc;
   --color-peach: #dc703b1f;
@@ -64,7 +55,7 @@
   --color-canvas: #fffefc;
   --color-gray: #cfd2d4;
   --color-gray-text: #2d3238;
-  --color-gray-ink: #565b60;
+  --color-gray-ink: #44484c;
   --color-gray-light: #f7f7f5;
   --color-gray-wash: rgba(180, 184, 188, 0.18);
   --color-gray-light-text: #8b9095;
@@ -74,7 +65,6 @@
   --color-gray-dark: #585f65;
   --color-paper: #fcfcfb;
   --color-paper-light: #fdfdfc;
-  /* --color-paper-cool: #fbfcfd; */
   --color-shadow: rgba(28, 32, 36, 0.14);
   --color-shadow-light: rgba(28, 32, 36, 0.07);
 
@@ -168,16 +158,22 @@
   --detail-font-size: 100%;
   --monospace-font-size: 100%;
   
-  --main-text-color: var(--color-text);
+  --board-column-header-text-color: var(--color-text-heading);
+  --bs-heading-color: var(--color-text-heading);
   --ck-content-font-color: var(--color-gray-text);
-  --task-checkbox-done-color: var(--color-secondary);
+  --hover-item-text-color: var(--color-accent);
+  --main-text-color: var(--color-text);
   --link-preview-card-title-color: var(--color-link);
+  --task-checkbox-done-color: var(--color-secondary);
   
+  --accented-background-color: var(--color-surface);
   --badge-read-only-background-color: var(--color-secondary);
   --badge-share-background-color: var(--color-chip);
-  --peek-button-collapse-background-color: var(--color-surface);
-  --accented-background-color: var(--color-surface);
+  --ck-find-result-background: var(--color-accent-contrast);
+  --ck-find-result-selected-background: var(--color-brand-wash);
+  --hover-item-background-color: var(--color-surface);
   --left-pane-background-color: var(--color-surface);
+  --peek-button-collapse-background-color: var(--color-surface);
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -236,14 +232,14 @@ a:hover,
 [href^="http://"],
 [href^="https://"]):not(.no-arrow,
 .link-embed-card)::after {
-  color: var(--color-control-fg);
+  color: var(--color-text-heading);
 }
 /* ----------------------------------------------------------------------------- */
 /* GUTTER
 /* ----------------------------------------------------------------------------- */
 #trilium-app #root-widget .gutter-horizontal {
-  background: var(--color-surface);
-  /*! width: 5px !important; */
+  background: var(--color-gray-light);
+  width: 5px !important;
   border-left: var(--border-standard);
   border-radius: 0;
   padding-right: 0.5rem;
@@ -253,8 +249,11 @@ a:hover,
 /* ----------------------------------------------------------------------------- */
 /* LAUNCHER
 /* ----------------------------------------------------------------------------- */
-#trilium-app #launcher-pane {
+#trilium-app #root-widget #launcher-pane {
   background: var(--gradient-blue-light);
+}
+#trilium-app #root-widget #launcher-pane #launcher-container button {
+  color: var(--color-text-on-dark);
 }
 #trilium-app #launcher-pane :is(.component,
 .component button,
@@ -329,6 +328,32 @@ a:hover,
   align-items: center;
   box-shadow: var(--shadow-90deg);
 }
+
+#trilium-app .dropdown-menu.tn-dropdown-menu.quick-search-menu div.quick-search-results a.dropdown-item:hover {
+  background-color: var(--color-gray-wash);
+  border-inline: 1px solid #0000 !important;
+  border-top: 1px solid #0000 !important;
+  text-decoration: none;
+}
+#trilium-app .dropdown-menu.tn-dropdown-menu.quick-search-menu div.quick-search-results a.dropdown-item .search-result-content {
+  background-color: var(--color-surface-raised);
+}
+
+#trilium-app .tn-popup.dropdown-menu.tn-dropdown-menu.quick-search-menu .dropdown-item {
+  border-bottom: 1px dotted var(--color-border) !important;
+}
+#trilium-app .dropdown-menu.quick-search-menu .dropdown-item + .dropdown-item::after {
+  border-bottom: none
+}
+#trilium-app .dropdown-menu.quick-search-menu .dropdown-item:last-child::after, .dropdown-menu.quick-search-menu .dropdown-item.disabled::after {
+  display: unset;
+}
+
+#trilium-app .dropdown-menu.tn-dropdown-menu.quick-search-menu div.quick-search-results a.dropdown-item .search-result-title {
+  margin-left: .3rem;
+}
+
+
 /* ----------------------------------------------------------------------------- */
 /* RIGHT PANE - HEADER
 /* ----------------------------------------------------------------------------- */
@@ -494,7 +519,7 @@ a) {
   font-weight: normal;
   font-size: .9rem;
   filter: saturate(0.8);
-  color: var(--color-text-dim);
+  color: var(--color-text-heading);
 }
 #trilium-app #center-pane .note-detail .note-detail-readonly-text .ck-content figure.include-note .include-note-wrapper .include-note-title-row :is(h2,
 h3,
@@ -519,11 +544,15 @@ h5) {
 #trilium-app #rest-pane .tab-row-container {
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 0;
-  height: 45px !important;
+  height: 50px !important;
+  box-shadow: var(--shadow-90deg);
+}
+#trilium-app #rest-pane .tab-row-container .tab-row-host {
+  align-self: unset;
 }
 #trilium-app #rest-pane .tab-row-container .note-tab .note-tab-wrapper {
-  background-color: var(--color-surface);
-  border-radius: 5px;
+  background-color: var(--color-gray-wash);
+  border-radius: var(--border-radius-medium);
   color: var(--color-text-faint);
 }
 #trilium-app #rest-pane .tab-row-widget .tab-row-widget-container .note-tab .note-tab-wrapper > div {
@@ -637,7 +666,7 @@ div) {
 #rest-pane .ck.ck-toolbar {
   border-bottom: 1px solid var(--color-border);
   border-radius: var(--border-radius-small);
-  box-shadow: var(--shadow-90deg);
+  /*! box-shadow: var(--shadow-90deg); */
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -963,6 +992,10 @@ form) {
   color: var(--color-text);
 }
 
+#trilium-app #root-widget .modal .modal-dialog .modal-content .modal-body .jump-to-note-results menu.note-suggestion-list li.dropdown-item:hover {
+  background-color: var(--color-surface) !important;
+}
+
 /* ----------------------------------------------------------------------------- */
 /* MODALS - HEADER
 /* ----------------------------------------------------------------------------- */
@@ -972,8 +1005,15 @@ form) {
   /*! border-radius: inherit; */
   right: 0;
 }
-#trilium-app .modal .modal-dialog .modal-content .modal-header input.form-control.note-title {
-  color: var(--color-text-on-dark);
+#trilium-app .modal .modal-dialog .modal-content .modal-header input.form-control.note-title,
+#trilium-app .modal .modal-dialog .modal-content .modal-header h5,
+#trilium-app .modal .modal-dialog .modal-content .modal-header span.bx,
+#trilium-app .modal .modal-dialog .modal-content .modal-header div.input-group input,
+#trilium-app .modal .modal-dialog .modal-content .modal-header a.input-clearer-button {
+  color: var(--color-text-on-dark) !important;
+}
+#trilium-app .modal .modal-dialog .modal-content .modal-header div.input-group input::placeholder {
+  color: var(--color-gray);
 }
 #trilium-app .modal .modal-dialog .modal-content .modal-header .modal-title {
   flex-grow: 1;
@@ -981,7 +1021,13 @@ form) {
 #trilium-app .modal .modal-dialog .modal-content .modal-header button {
   color: var(--color-text-on-dark);
 }
+#trilium-app .modal .modal-dialog .modal-content .modal-header div.input-group input,
 
+#trilium-app .modal .modal-dialog .modal-content .modal-header div.input-group a.input-clearer-button {
+  background-color: var(--color-gray-wash);
+  border-color: var(--color-gray-wash);
+  
+}
 /* ----------------------------------------------------------------------------- */
 /* MODALS - BODY - RECENT CHANGES
 /* ----------------------------------------------------------------------------- */
