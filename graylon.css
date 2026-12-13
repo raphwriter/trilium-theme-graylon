@@ -68,7 +68,6 @@
   --color-shadow: rgba(28, 32, 36, 0.14);
   --color-shadow-light: rgba(28, 32, 36, 0.07);
 
-
   /* ----------------------------------------------------------------------------- */
   /* COLOR VARIABLES
   /* ----------------------------------------------------------------------------- */
@@ -183,13 +182,11 @@
 /* ----------------------------------------------------------------------------- */
 /* RESET
 /* ----------------------------------------------------------------------------- */
+:root * {
+  /*! font-size: 1rem; */
+}
 /* Excalidraw fixes */
-#trilium-app #root-widget #center-pane .excalidraw-wrapper :is(h1,
-h2,
-h3,
-h4,
-h5,
-h6) {
+#trilium-app #root-widget #center-pane .excalidraw-wrapper :is(h1,h2,h3,h4,h5,h6) {
   margin: unset;
   padding: unset;
 }
@@ -201,21 +198,12 @@ h6) {
 /* HYPERLINKS
 /* ----------------------------------------------------------------------------- */
 /*a,a:visited,a:hover,*/
-.note-detail a,
-.note-detail a:hover,
-.modal-dialog a,
-.modal-dialog a:hover,
-.note-paths-widget a,
-.note-paths-widget a:hover,
-.similar-notes-widget a,
-.similar-notes-widget a:hover,
-.related-notes-container a,
-.related-notes-container a:hover,
-div.tooltip a,
-/*li a,
-li a:visited,
-li a:hover*/
- {
+.note-detail a, .note-detail a:hover,
+.modal-dialog a, .modal-dialog a:hover,
+.note-paths-widget a, .note-paths-widget a:hover,
+.similar-notes-widget a, .similar-notes-widget a:hover,
+.related-notes-container a, .related-notes-container a:hover,
+div.tooltip a {
   color: var(--color-link) !important;
   border-radius: 0;
 }
@@ -227,15 +215,9 @@ a:hover,
 .related-notes-container a:hover {
   text-decoration: underline;
 }
-#trilium-app :is(.nested-note-list-item h5,
-.note-book-card .note-book-header,
-.dashboard-widget-header) .note-book-title,
-#trilium-app :is(.ck.ck-button,
-:where(a).ck.ck-button) .ck-button__label,
-#trilium-app a:is(.external,
-[href^="http://"],
-[href^="https://"]):not(.no-arrow,
-.link-embed-card)::after {
+#trilium-app :is(.nested-note-list-item h5,.note-book-card .note-book-header,.dashboard-widget-header) .note-book-title,
+#trilium-app :is(.ck.ck-button,:where(a).ck.ck-button) .ck-button__label,
+#trilium-app a:is(.external,[href^="http://"],[href^="https://"]):not(.no-arrow,.link-embed-card)::after {
   color: var(--color-text-heading);
 }
 /* ----------------------------------------------------------------------------- */
@@ -253,10 +235,13 @@ a:hover,
 /* ----------------------------------------------------------------------------- */
 /* LAUNCHER
 /* ----------------------------------------------------------------------------- */
+
 #trilium-app #root-widget #launcher-pane {
   background: var(--gradient-blue-light);
+  --hover-item-background-color: none;
 }
-#trilium-app #root-widget #launcher-pane #launcher-container button {
+#trilium-app #root-widget #launcher-pane #launcher-container button,
+#trilium-app #root-widget #launcher-pane #launcher-container .sync-status-widget.launcher-button {
   color: var(--color-text-on-dark);
 }
 #trilium-app #launcher-pane :is(.component,
@@ -276,6 +261,7 @@ a:hover,
 #trilium-app #launcher-pane .icon-action:hover {
   background-color: var(--color-text);
 }
+
 
 /* ----------------------------------------------------------------------------- */
 /* LEFT PANE
@@ -386,6 +372,7 @@ a:hover,
   background-color: var(--color-surface);
   margin: 5px;
   padding: 5px;
+  font-size: .9rem;
 }
 
 /* ----------------------------------------------------------------------------- */
@@ -460,6 +447,9 @@ a:hover,
 #trilium-app #right-pane .llm-chat-input-form .llm-chat-send-btn.icon-action {
   background-color: var(--color-accent); /*llm chat button*/
   color: var(--color-accent-contrast);
+}
+#trilium-app #right-pane .llm-chat-capabilities .llm-chat-capability.active {
+  color: var(--color-accent);
 }
 #trilium-app #right-pane .llm-chat-input-form .llm-chat-send-btn.icon-action.disabled {
   background-color: var(--color-border); /*llm chat button*/
@@ -709,6 +699,7 @@ div) {
 #trilium-app #center-pane .split-note-container-widget .scrolling-container .inline-title {
   color: var(--color-text);
   padding-top: 0;
+  margin-bottom: 1rem;
 }
 #trilium-app #center-pane .split-note-container-widget .scrolling-container .inline-title input {
   color: var(--color-text-heading);
@@ -722,7 +713,7 @@ div) {
 }
 
 /* ----------------------------------------------------------------------------- */
-/* NOTES - HEADER - Title Actions & Promoted Attributes
+/* NOTES - HEADER - Title Actions, Badges & Promoted Attributes
 /* ----------------------------------------------------------------------------- */
 #trilium-app #center-pane .title-actions {
   background-color: var(--color-surface);
@@ -730,9 +721,9 @@ div) {
   border-bottom: 1px dashed var(--color-text-faint);
   color: var(--color-text-heading);
   gap: 0;
-  justify-self: self-end;
+  /* justify-self: self-end; */
   margin-bottom: 1rem;
-  margin-top: 1.3rem;
+  margin-top: 0rem;
   padding-block: 7px 3px;
 }
 #trilium-app #center-pane .title-actions:empty {
@@ -740,12 +731,15 @@ div) {
 }
 #trilium-app #center-pane .title-actions .note-type-switcher {
   font-size: .85rem;
-  margin-left: 10px;
-  top: 0;
+  margin-left: 25px;
+  top: 2px;
+  min-height: 15px;
+  border-top: 1px dotted var(--color-gray);
 }
 #trilium-app #center-pane .title-actions .note-type-switcher .intro {
   font-weight: 400;
   text-transform: uppercase;
+  font-size: .85rem;
 }
 #trilium-app #center-pane .title-actions > .note-type-switcher:empty {
   display: none;
@@ -753,12 +747,16 @@ div) {
 #trilium-app #center-pane .note-type-switcher .ext-badge,
 #trilium-app #center-pane .note-type-switcher .dropdown-badge button {
   color: var(--color-text-code);
+  font-size: .85rem;
 }
-#trilium-app #center-pane .ext-badge {
+#trilium-app #center-pane .title-row .note-badges span {
+  font-size: .85rem;
+}
+#trilium-app #center-pane .title-row .note-badges .ext-badge {
   color: var(--color-text-heading);
 }
-#trilium-app #center-pane .ext-badge.read-only-badge,
-#trilium-app #center-pane .ext-badge.temporarily-editable-badge {
+#trilium-app #center-pane .title-row .note-badges .ext-badge.read-only-badge,
+#trilium-app #center-pane .title-row .note-badges .ext-badge.temporarily-editable-badge {
   color: var(--color-text-on-dark);
 }
 #trilium-app #center-pane .title-actions a.badge {
@@ -776,7 +774,9 @@ div) {
 #trilium-app #center-pane .title-actions .collapsible-body {
   font-size: .85rem;
   font-weight: 400;
-  margin-block: 0.3rem;
+}
+#trilium-app #center-pane .title-actions .collapsible-body.fully-expanded {
+  margin-block-end: 0.5rem; 
 }
 #trilium-app #center-pane .title-actions .edited-notes .no-edited-notes-found {
   font-weight: 400;
@@ -816,6 +816,7 @@ div,
 form) {
   color: var(--color-text);
   font-weight: var(--text-font-weight);
+  font-size: 1.1rem;
 }
 /* headings inside rendered (readonly) include/board content: no top margin */
 #trilium-app #center-pane .note-detail .note-detail-readonly-text .rendered-content h3 {
